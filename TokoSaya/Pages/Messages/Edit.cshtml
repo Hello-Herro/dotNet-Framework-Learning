@@ -1,0 +1,43 @@
+@page "{id:int}" 
+@* Artinya halaman Edit menerima ID bertipe integer melalui URL. *@
+
+@model TokoSaya.Pages.Messages.EditModel
+
+<h1>Edit Pesan</h1>
+
+<p>ID Pesan: <strong>@Model.MessageId</strong></p>
+
+<hr />
+
+<form method="post" asp-route-id="@Model.MessageId">
+    @* Memastikan ID yang sama tetap dibawa ketika form dikirim melalui HTTP POST. *@
+
+    <div class="mb-3">
+        <label asp-for="Input.Name" class="form-label"></label>
+
+        <input asp-for="Input.Name" class="form-control" />
+
+        <span asp-validation-for="Input.Name" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Input.Message" class="form-label"></label>
+
+        <textarea asp-for="Input.Message" class="form-control"></textarea>
+
+        <span asp-validation-for="Input.Message" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Simpan Perubahan
+    </button>
+
+    <a asp-page="/FormDemo" class="btn btn-secondary">
+        Batal
+    </a>
+
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

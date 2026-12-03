@@ -1,3 +1,5 @@
+using Microsoft.EntityFrameworkCore;
+using TokoSaya.Data;
 using TokoSaya.Interfaces;
 using TokoSaya.Services;
 
@@ -66,6 +68,28 @@ builder.Services.AddScoped<MessageService>();
 // Mendaftarkan kebutuhan Razor Pages.
 // ============================================================
 builder.Services.AddRazorPages(); // AddRazorPages() digunakan untuk mendaftarkan/mengaktifkan kebutuhan Razor Pages pada aplikasi.
+
+// Mendaftarkan TokoSayaDbContext agar bisa digunakan melalui Dependency Injection.
+// UseSqlServer menentukan bahwa database yang digunakan adalah SQL Server.
+builder.Services.AddDbContext<TokoSayaDbContext>(options =>
+    options.UseSqlServer(
+        builder.Configuration.GetConnectionString("DefaultConnection")
+    )
+);
+
+/*
+appsettings.json    =>  Menyimpan connection string SQL Server
+
+Dibaca melalui builder.Configuration
+
+Program.cs  =>  Mendaftarkan DbContext dan konfigurasi SQL Server
+
+Menggunakan konfigurasi koneksi
+
+TokoSayaDbContext.cs    =>  Mengelola akses Entity melalui EF Core
+
+SQL Server  =>  Database TokoSayaDb
+*/
 
 // ============================================================
 // BUILD APPLICATION

@@ -48,6 +48,70 @@
 
 </form>
 
+@if (!string.IsNullOrWhiteSpace(Model.ResultMessage))
+{
+    <div class="alert alert-success">
+        @Model.ResultMessage
+    </div>
+}
+
+<hr />
+
+<h2>Daftar Pesan Tersimpan</h2>
+
+@if (Model.Messages.Count == 0)
+{
+    <p>Belum ada pesan yang tersimpan.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nama</th>
+                    <th>Pesan</th>
+                    <th>Created At (UTC)</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var message in Model.Messages)
+                {
+                    <tr>
+                        <td>@message.Id</td>
+                        <td>@message.Name</td>
+                        <td>@message.MessageText</td>
+                        <td>
+                            @message.CreatedAt.ToString("yyyy-MM-dd HH:mm:ss")
+                        </td>
+                        <td>
+                            @* Tombol Edit *@
+                            <a asp-page="/Messages/Edit" asp-route-id="@message.Id" class="btn btn-warning btn-sm">
+                                Edit
+                            </a>
+                            
+                            @* Tombol Delete *@
+                            <form method="post" asp-page-handler="Delete" asp-route-id="@message.Id" class="d-inline"
+                                  onsubmit="return confirm('Apakah kamu yakin ingin menghapus pesan ini?');">
+
+                                <button type="submit" class="btn btn-danger btn-sm">
+                                    Hapus
+                                </button>
+
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+
+        </table>
+    </div>
+}
+
 @if (!string.IsNullOrWhiteSpace(Model.Result))
 {
     <hr />
