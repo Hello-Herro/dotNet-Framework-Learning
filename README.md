@@ -60,9 +60,9 @@ The main goals of this learning journey are to:
 - [x] `app`
 - [x] `app.Run()`
 - [x] Razor Pages
-- [ ] HTTP Request & Response
-- [ ] Middleware
-- [ ] Routing
+- [x] HTTP Request & Response
+- [x] Middleware
+- [x] Routing
 
 ### 3. Services
 
@@ -95,13 +95,13 @@ The main goals of this learning journey are to:
 
 ### 6. Entity Framework Core
 
-- [ ] EF Core
-- [ ] DbContext
-- [ ] DbSet
-- [ ] Entity
-- [ ] Connection String
-- [ ] Migration
-- [ ] CRUD
+- [x] EF Core
+- [x] DbContext
+- [x] DbSet
+- [x] Entity
+- [x] Connection String
+- [x] Migration
+- [x] CRUD
 - [ ] Relationships
 - [ ] LINQ
 
@@ -128,11 +128,11 @@ The main goals of this learning journey are to:
 
 ### 9. Model, DTO & Validation
 
-- [ ] Models
-- [ ] DTO
-- [ ] Model Binding
-- [ ] Validation
-- [ ] Data Annotations
+- [x] Models
+- [x] DTO
+- [x] Model Binding
+- [x] Validation
+- [x] Data Annotations
 
 ### 10. Authentication & Authorization
 
@@ -206,16 +206,55 @@ dotNet-Framework-Learning/
 │   └── BelajarService.csproj
 │
 └── TokoSaya/
+    │
+    ├── Data/
+    │   └── TokoSayaDbContext.cs
+    │
     ├── Interfaces/
+    │   ├── INotificationService.cs
+    │   ├── INotificationServiceFactory.cs
     │   └── IProductService.cs
     │
+    ├── Migrations/
+    │   ├── 20261202062355_InitialCreate.cs
+    │   ├── 20261202062355_InitialCreate.Designer.cs
+    │   └── TokoSayaDbContextModelSnapshot.cs
+    │
+    ├── Models/
+    │   ├── DTOs/
+    │   │   ├── CreateMessageDto.cs
+    │   │   └── UpdateMessageDto.cs
+    │   ├── Message.cs
+    │   ├── MessageFormModel.cs
+    │   └── NotificationChannel.cs
+    │
     ├── Pages/
+    │   ├── Messages/
+    │   │   ├── Edit.cshtml
+    │   │   └── Edit.cshtml.cs
+    │   │
+    │   ├── Products/
+    │   │   └── Details.cshtml
+    │   │
+    │   ├── FormDemo.cshtml
+    │   ├── FormDemo.cshtml.cs
+    │   ├── Notifications.cshtml
+    │   ├── Notifications.cshtml.cs
+    │   ├── RequestDemo.cshtml
+    │   ├── RequestDemo.cshtml.cs
     │   ├── Index.cshtml
     │   └── Index.cshtml.cs
     │
     ├── Services/
-    │   ├── ProductService.cs
-    │   └── ProductCheckerService.cs
+    │   ├── EmailNotificationService.cs
+    │   ├── FakeProductService.cs
+    │   ├── MessageService.cs
+    │   ├── MockProductService.cs
+    │   ├── NotificationServiceFactory.cs
+    │   ├── ProductCheckerService.cs
+    │   └── ProductService.cs
     │
     ├── Program.cs
+    ├── appsettings.json
     └── TokoSaya.csproj
+```
